@@ -1,5 +1,7 @@
 # OGTEX — Open Game Texture
 
+<p align="center"><img src="assets/ogtex-mark.png" alt="OGTEX 심볼 마크" width="180"></p>
+
 **정수형 게임 텍스처의 무손실 압축과 빠른 복원을 연구하는 프로토타입입니다.**
 
 > Smaller. Faster. Lossless. — 모든 이미지와 컴퓨터에서 보장되는 성능이 아니라 프로젝트 목표입니다.

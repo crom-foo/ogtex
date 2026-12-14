@@ -1,5 +1,7 @@
 # OGTEX — Open Game Texture
 
+<p align="center"><img src="assets/ogtex-mark.png" alt="OGTEX symbol mark" width="180"></p>
+
 **Research prototype for lossless compression and fast decoding of integer game textures.**
 
 > Smaller. Faster. Lossless. — a project goal, not a guarantee for every image or computer.
