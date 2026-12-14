@@ -1,0 +1,15 @@
+# User-provided texture assets and locally generated image fixtures
+test-data/
+fixtures/*.png
+
+# Python and Numba generated files
+__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+
+# Local Python environments and editor settings
+.venv/
+venv/
+.vscode/
+.idea/
