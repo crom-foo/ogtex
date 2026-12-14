@@ -86,4 +86,4 @@ Generated Gray+Alpha PNG fixtures are not included. Create them locally with
 
 ## License
 
-No license has been selected yet.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
