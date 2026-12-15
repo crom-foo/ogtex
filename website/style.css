@@ -27,6 +27,7 @@ h2 { font-size: clamp(26px, 4vw, 38px); letter-spacing: -.025em; }
 .mark img { display: block; width: 100%; }
 .section { border-top: 1px solid #374149; padding: 38px 0; }
 .section > p:not(.eyebrow) { max-width: 760px; color: #b5c3cb; }
+.credit { padding: 14px 18px; border-left: 3px solid #79dfd2; border-radius: 0 7px 7px 0; background: #20272c; }
 figure { margin: 22px 0 0; }
 .preview { display: block; width: 100%; border: 1px solid #48545c; border-radius: 10px; }
 figcaption { margin-top: 8px; }
