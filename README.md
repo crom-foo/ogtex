@@ -2,6 +2,14 @@
 
 <p align="center"><img src="assets/ogtex-mark.png" alt="OGTEX symbol mark" width="180"></p>
 
+<p align="center">
+  <a href="https://github.com/crom-foo/ogtex/releases/tag/viewer-v0.1.0"><img src="website/assets/download-badge.svg" alt="Download OGTEX Viewer 0.1.0" width="286"></a>
+</p>
+<p align="center">Windows Portable · Viewer 0.1.0 · <a href="https://crom-foo.github.io/ogtex/">Project website</a></p>
+<p align="center">OG14 · PNG · JPEG · WebP · GIF · BMP<br>Zoom · Channel inspection · Pixel comparison · Folder browsing</p>
+<p align="center"><img src="website/assets/viewer-preview.png" alt="OGTEX Viewer interface preview displaying a Cracked Concrete normal map" width="850"></p>
+<p align="center">Viewer interface preview · Texture: <a href="https://polyhaven.com/a/cracked_concrete">Cracked Concrete</a> by Dimitrios Savva, Poly Haven, CC0</p>
+
 **Research prototype for lossless compression and fast decoding of integer game textures.**
 
 > Smaller. Faster. Lossless. — a project goal, not a guarantee for every image or computer.
@@ -23,8 +31,8 @@ normalization, channel reinterpretation, or other pixel adjustments.
 
 **Research Prototype.** This repository contains the Python/NumPy v1.7 format
 tester and experimental OG14 container. OG14 is not a finalized or stable
-interchange format. File compatibility, corruption handling, and a native Rust
-decoder remain future work.
+interchange format. The viewer includes a native Rust decoder for the supported
+research transforms. Broader compatibility and corruption testing remain future work.
 
 The current benchmark explored six lossless transforms, independent horizontal
 stripes, and parallel decoding. The encoder can compare candidates, but its

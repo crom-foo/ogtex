@@ -2,6 +2,14 @@
 
 <p align="center"><img src="assets/ogtex-mark.png" alt="OGTEX 심볼 마크" width="180"></p>
 
+<p align="center">
+  <a href="https://github.com/crom-foo/ogtex/releases/tag/viewer-v0.1.0"><img src="website/assets/download-badge.svg" alt="Download OGTEX Viewer 0.1.0" width="286"></a>
+</p>
+<p align="center">Windows Portable · Viewer 0.1.0 · <a href="https://crom-foo.github.io/ogtex/">프로젝트 웹사이트</a></p>
+<p align="center">OG14 · PNG · JPEG · WebP · GIF · BMP<br>확대 · 채널 확인 · 픽셀 비교 · 폴더 탐색</p>
+<p align="center"><img src="website/assets/viewer-preview.png" alt="Cracked Concrete 노멀 맵을 표시한 OGTEX Viewer 미리보기" width="850"></p>
+<p align="center">뷰어 화면 미리보기 · 텍스처: <a href="https://polyhaven.com/a/cracked_concrete">Cracked Concrete</a>, Dimitrios Savva, Poly Haven, CC0</p>
+
 **정수형 게임 텍스처의 무손실 압축과 빠른 복원을 연구하는 프로토타입입니다.**
 
 > Smaller. Faster. Lossless. — 모든 이미지와 컴퓨터에서 보장되는 성능이 아니라 프로젝트 목표입니다.
@@ -23,7 +31,8 @@ OGTEX는 UINT8·UINT16 정수 샘플로 구성된 게임 텍스처를 더 작게
 
 **Research Prototype.** 이 저장소는 Python/NumPy 기반 v1.7 Format Tester와
 실험용 OG14 컨테이너를 포함합니다. OG14는 확정되거나 안정된 교환용 규격이
-아닙니다. 파일 호환성, 손상 처리, Rust 네이티브 디코더는 향후 과제입니다.
+아닙니다. 뷰어에는 지원하는 연구용 변환을 위한 Rust 디코더가 포함됩니다.
+더 넓은 파일 호환성과 손상 처리 검증은 향후 과제입니다.
 
 현재 벤치마크는 여섯 가지 무손실 변환, 독립 가로 Stripe, 병렬 디코딩을
 실험합니다. 코덱 자동 선택은 연구 중이며, 측정 결과는 테스트를 실행한

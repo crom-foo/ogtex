@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OGTEX — Open Game Texture</title>
+  <meta name="description" content="OGTEX is a research prototype for lossless integer game texture compression. Download the Windows viewer and explore OG14 samples.">
+  <link rel="canonical" href="https://crom-foo.github.io/ogtex/">
+  <meta property="og:title" content="OGTEX — Open Game Texture">
+  <meta property="og:description" content="Explore lossless game texture research and download OGTEX Viewer for Windows.">
+  <meta property="og:url" content="https://crom-foo.github.io/ogtex/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://crom-foo.github.io/ogtex/assets/viewer-preview.png">
+  <link rel="icon" href="assets/ogtex-mark.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="./">OGTEX</a>
+    <nav aria-label="Main navigation">
+      <a href="#viewer">Viewer</a>
+      <a href="#samples">Samples</a>
+      <a href="https://github.com/crom-foo/ogtex">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">OPEN GAME TEXTURE</p>
+        <h1>Lossless texture research.</h1>
+        <p class="lead">Explore integer game textures, experimental OG14 compression, and exact pixel restoration.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/crom-foo/ogtex/releases/tag/viewer-v0.1.0">Download OGTEX Viewer 0.1.0</a>
+          <a class="secondary" href="https://github.com/crom-foo/ogtex">View source</a>
+        </div>
+        <p class="note">Windows portable ZIP · WebView2 Runtime required</p>
+      </div>
+      <div class="mark"><img src="assets/ogtex-mark.png" alt="OGTEX symbol"></div>
+    </section>
+    <section id="viewer" class="section">
+      <p class="eyebrow">VIEWER 0.1.0</p>
+      <h2>Inspect your textures</h2>
+      <p>Open OG14, PNG, JPEG, WebP, GIF and BMP files. Zoom, pan, inspect channels and pixel values, compare images, and browse a folder with the arrow keys.</p>
+      <figure>
+        <img class="preview" src="assets/viewer-preview.png" alt="OGTEX Viewer interface preview displaying the Cracked Concrete normal map">
+        <figcaption>Viewer interface preview with the Cracked Concrete normal map.</figcaption>
+      </figure>
+    </section>
+    <section id="samples" class="section">
+      <p class="eyebrow">SAMPLE TEXTURES</p>
+      <h2>Try the research format</h2>
+      <p>The color and normal samples are lossless OG14 encodings of Cracked Concrete by Dimitrios Savva, available from Poly Haven under CC0.</p>
+      <p><a href="https://github.com/crom-foo/ogtex/tree/main/viewer/samples">Sample files and checksums ↗</a> · <a href="https://polyhaven.com/a/cracked_concrete">Original asset ↗</a> · <a href="https://polyhaven.com/license">CC0 license ↗</a></p>
+    </section>
+    <section class="section">
+      <h2>Research status</h2>
+      <p>OG14 is an experimental container for UINT8 and UINT16 textures with one to four channels. The format is still under development.</p>
+    </section>
+  </main>
+  <footer>OGTEX · Crom &amp; GPT · <a href="https://github.com/crom-foo/ogtex/blob/main/LICENSE">MIT License</a></footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+:root { color-scheme: dark; font-family: "Segoe UI", system-ui, sans-serif; color: #d8e2e8; background: #171c21; line-height: 1.6; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+a { color: #79dfd2; text-underline-offset: 3px; }
+a:hover { color: #b0f7ed; }
+a:focus-visible { outline: 2px solid #79dfd2; outline-offset: 4px; }
+.nav, main, footer { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+.nav { display: flex; justify-content: space-between; align-items: center; min-height: 66px; border-bottom: 1px solid #374149; }
+.brand { font-weight: 750; font-size: 19px; letter-spacing: .09em; color: #79dfd2; text-decoration: none; }
+nav { display: flex; gap: clamp(12px, 3vw, 30px); }
+nav a, .secondary { text-decoration: none; }
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: clamp(44px, 8vw, 100px) 0; }
+.hero-copy { max-width: 690px; }
+.eyebrow { color: #79dfd2; font-weight: 700; font-size: 12px; letter-spacing: .14em; margin: 0 0 8px; }
+h1, h2 { color: #edf4f6; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(38px, 6vw, 70px); letter-spacing: -.045em; }
+h2 { font-size: clamp(26px, 4vw, 38px); letter-spacing: -.025em; }
+.lead { font-size: clamp(17px, 2.2vw, 21px); color: #b5c3cb; max-width: 620px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.primary, .secondary { padding: 11px 17px; border-radius: 7px; font-weight: 650; text-decoration: none; }
+.primary { color: #102421; background: #79dfd2; }
+.primary:hover { color: #102421; background: #a0eee4; }
+.secondary { border: 1px solid #4a575f; color: #d8e2e8; }
+.note, figcaption { color: #9eacb5; font-size: 13px; }
+.mark { flex: 0 0 clamp(130px, 20vw, 220px); background: #a4bcb9; border-radius: 24%; padding: 15px; }
+.mark img { display: block; width: 100%; }
+.section { border-top: 1px solid #374149; padding: 38px 0; }
+.section > p:not(.eyebrow) { max-width: 760px; color: #b5c3cb; }
+figure { margin: 22px 0 0; }
+.preview { display: block; width: 100%; border: 1px solid #48545c; border-radius: 10px; }
+figcaption { margin-top: 8px; }
+footer { border-top: 1px solid #374149; padding: 24px 0; color: #9eacb5; font-size: 13px; }
+@media (max-width: 650px) { .mark { display: none; } .hero { padding: 40px 0; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
