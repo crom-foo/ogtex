@@ -1,0 +1,7 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+portable/
+# Keep the optional height map local; the published sample set contains color and normal.
+samples/cracked-concrete-height.og14

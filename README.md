@@ -51,6 +51,14 @@ See [the full results](RESULTS-v1.7.md),
 [the 13-image CSV](ogtex-v17-all-assets.csv), and the
 [format math draft](docs/OGTEX-Format-Math-Draft.md).
 
+## OGTEX Viewer
+
+The experimental [Tauri viewer](viewer/README.md) opens common images and
+research OG14 files. It provides zoom, channel inspection, pixel values and
+exact comparison. See its README for Windows build and run instructions.
+Windows portable builds are available on the [Releases page](https://github.com/crom-foo/ogtex/releases).
+See [sample credits](viewer/samples/README.md) for the original texture source.
+
 ## Run a benchmark
 
 Tested with Python 3.9, NumPy, and OpenCV:

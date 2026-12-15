@@ -50,6 +50,14 @@ v1.7 테스터로 PNG 텍스처 13개를 검사하고 PNG Level 6을 비교 기�
 [13개 이미지 CSV](ogtex-v17-all-assets.csv),
 [포맷 계산식 초안](docs/OGTEX-Format-Math-Draft.md)을 참고하세요.
 
+## OGTEX Viewer
+
+실험용 [Tauri 뷰어](viewer/README.md)는 일반 이미지와 연구용 OG14 파일을
+열고 확대, 채널 확인, 픽셀 값 확인, 비트 단위 비교를 제공합니다. Windows에서
+실행하고 빌드하는 방법은 뷰어 안내에 정리했습니다.
+Windows Portable 빌드는 [Releases](https://github.com/crom-foo/ogtex/releases)에서
+받을 수 있습니다. [샘플 출처](viewer/samples/README.md)에서 원본과 라이선스를 확인하세요.
+
 ## 벤치마크 실행
 
 Python 3.9, NumPy, OpenCV 환경에서 확인했습니다.

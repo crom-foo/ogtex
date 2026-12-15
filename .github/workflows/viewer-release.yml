@@ -1,0 +1,43 @@
+name: OGTEX Viewer release
+
+on:
+  push:
+    tags:
+      - 'viewer-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      RUSTUP_TOOLCHAIN: 1.90.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: viewer/package-lock.json
+      - name: Check version tag
+        shell: pwsh
+        run: |
+          $version = (Get-Content viewer/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_NAME -ne "viewer-v$version") { throw "Tag does not match viewer version $version" }
+      - name: Install Rust toolchain
+        run: rustup toolchain install 1.90.0 --profile minimal
+      - name: Build portable archive
+        shell: pwsh
+        run: ./viewer/Build-Portable.ps1
+      - name: Test decoder
+        working-directory: viewer
+        run: cargo test --release --locked --manifest-path src-tauri/Cargo.toml
+      - name: Publish GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content viewer/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          gh release create $env:GITHUB_REF_NAME "viewer/portable/OGTEX-Viewer-$version-portable.zip" --title "OGTEX Viewer $version" --notes-file viewer/RELEASE-NOTES.md
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

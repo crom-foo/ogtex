@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OGTEX Viewer</title>
+  </head>
+  <body>
+    <main id="viewer" aria-label="OGTEX Viewer">
+      <header id="toolbar" class="toolbar" aria-label="Viewer toolbar">
+        <button id="menu-button" class="icon-button" title="Viewer menu" aria-label="Viewer menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
+        </button>
+        <div id="drag-handle" class="drag-handle" title="Drag to move window">
+          <span class="brand">OGTEX</span><span class="divider"></span><span id="filename">Viewer</span>
+        </div>
+        <span id="zoom-label" class="zoom-label" hidden>100%</span>
+        <div class="window-controls" aria-label="Window controls">
+          <button id="minimize-button" class="window-button" type="button" title="Minimize" aria-label="Minimize">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10h10"/></svg>
+          </button>
+          <button id="maximize-button" class="window-button" type="button" title="Maximize" aria-label="Maximize">
+            <svg id="maximize-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx=".5"/></svg>
+            <svg id="restore-icon" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M5.5 5.5v-2h7v7h-2"/><rect x="3.5" y="5.5" width="7" height="7" rx=".5"/></svg>
+          </button>
+          <button id="close-button" class="window-button close-button" type="button" title="Close" aria-label="Close">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+          </button>
+        </div>
+      </header>
+      <section id="viewport" class="viewport" tabindex="0" aria-label="Image preview">
+        <canvas id="canvas" hidden></canvas>
+        <div id="empty" class="empty">
+          <div class="empty-mark" aria-hidden="true">◫</div>
+          <strong>Right-click to open an image</strong>
+          <span>OGTEX · PNG · JPG · WEBP · GIF · BMP</span>
+          <button id="open-button" class="open-button">Open Image…</button>
+        </div>
+      </section>
+      <footer id="status" class="status" hidden><span id="details"></span><span id="pixel"></span></footer>
+      <div class="drop-hint" aria-hidden="true">Drop to open image</div>
+      <div id="menu" class="menu" role="menu" hidden></div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title">
+        <button id="about-close" class="about-close" type="button" aria-label="Close About">×</button>
+        <div class="about-heading">
+          <div class="about-mark"><img src="./src-tauri/icons/128x128.png" alt="" width="64" height="64" /></div>
+          <div>
+            <p class="about-eyebrow">OPEN GAME TEXTURE</p>
+            <h2 id="about-title">OGTEX Viewer</h2>
+            <span id="about-version" class="about-version">Version</span>
+          </div>
+        </div>
+        <p class="about-description">A viewer for integer textures and the experimental OG14 format.</p>
+        <dl class="about-details">
+          <div><dt>Created by</dt><dd>Crom &amp; GPT</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Creation date</dt><dd><time datetime="2026-12-15">December 15, 2026</time></dd></div>
+        </dl>
+        <a id="about-repository" class="about-repository" href="https://github.com/crom-foo/ogtex">
+          <span>github.com/crom-foo/ogtex</span><span aria-hidden="true">↗</span>
+        </a>
+      </dialog>
+      <div id="dialog-backdrop" class="dialog-backdrop" hidden>
+        <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+          <h2 id="dialog-title"></h2><p id="dialog-text"></p>
+          <button id="dialog-close" class="open-button">Close</button>
+        </section>
+      </div>
+      <div id="resize-handles" aria-hidden="true"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
