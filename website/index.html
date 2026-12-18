@@ -27,16 +27,24 @@
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">OPEN GAME TEXTURE</p>
-        <h1>Lossless texture research.</h1>
-        <p class="lead">Explore integer game textures, experimental OG14 compression, and exact pixel restoration.</p>
+        <p class="eyebrow">OPEN GAME TEXTURE · CROM &amp; GPT</p>
+        <h1>Keep every pixel.<br>Store less.<br>Decode faster.</h1>
+        <p class="lead">Lossless compression research for integer game textures. Explore OG14, inspect pixels, and see the full benchmark.</p>
         <div class="actions">
           <a class="primary" href="https://github.com/crom-foo/ogtex/releases/tag/viewer-v0.1.0">Download OGTEX Viewer 0.1.0</a>
-          <a class="secondary" href="https://github.com/crom-foo/ogtex">View source</a>
+          <a class="secondary" href="https://github.com/crom-foo/ogtex/blob/main/RESULTS-v1.7.md">View benchmark</a>
         </div>
         <p class="note">Windows portable ZIP · WebView2 Runtime required</p>
       </div>
-      <div class="mark"><img src="assets/ogtex-mark.png" alt="OGTEX symbol"></div>
+      <aside class="proof" aria-label="Latest OGTEX benchmark results">
+        <img class="proof-mark" src="assets/ogtex-mark.png" alt="OGTEX symbol">
+        <div class="metrics">
+          <div class="metric"><strong>17.5%</strong><span>smaller total files</span></div>
+          <div class="metric"><strong>8.42×</strong><span>median decode speedup</span></div>
+          <div class="metric"><strong>28 / 28</strong><span>bit-exact PNG round-trips</span></div>
+        </div>
+        <p class="proof-note">Measured on 28 supplied 16-bit PNG textures. Decode speed compares 8-thread OG14 with PNG Level 6; results depend on hardware.</p>
+      </aside>
     </section>
     <section id="viewer" class="section">
       <p class="eyebrow">VIEWER 0.1.0</p>
