@@ -115,3 +115,43 @@ The table's selected OGTEX is the fastest 8-thread candidate no larger than PNG 
 
 
 The diffuse PNGs derived from JPG are treated as the exact saved PNG pixel reference; the benchmark says nothing about information already lost in the JPG. EXR-derived PNGs are likewise benchmarked as PNG pixels. EXR files could not be decoded by the installed OpenCV build, including with OpenEXR I/O enabled, so EXR-to-PNG sample equivalence remains unverified.
+
+## User-Provided Texture Package: 28 PNG Files
+
+Run date: 2026-12-18. Inputs: 28 UINT16 PNG files across four Poly Haven material sets at 1K, 2K, 4K, and 8K. Each set contains four supplied maps (AO, ARM, diffuse, displacement) and three Blender PNG exports made from EXR (DX normal, GL normal, roughness). Benchmark setup: the current OGTEX v1.7/OG14 implementation, stripe heights 128/256, serial and 8-thread decode, ten timed decode repetitions. All 748 CSV rows passed bit-exact pixel comparison. The CSV records source file SHA-256, normalized decoded-pixel SHA-256, dimensions, channels, codec sizes and decode timings.
+
+For each file, “selected” means the fastest 8-thread OG14 candidate whose compressed size is no larger than that file’s OpenCV PNG Level 6 re-encode. The reduction column below compares against the actual delivered PNG file size. Every selected candidate was also smaller than its delivered PNG. This measures the current codec as-is; no compression or prediction algorithms were changed.
+
+Across all 28 files, delivered PNGs total **2,152,023,221 B**. The selected OG14 files total **1,775,884,058 B**, a **17.54%** reduction; summed PNG Level 6 baselines total **2,076,059,976 B**, so selected OG14 is also **14.45%** smaller than that baseline. The smallest tested 8-thread candidate per file totals **1,659,775,739 B** (22.88% below delivered PNG), with the expected possibility of slower decoding.
+
+The 12 Blender-exported, EXR-derived PNGs total **1,215,279,453 B** as supplied. Their selected OG14 outputs total **1,000,535,515 B** (**17.67%** smaller); the summed PNG Level 6 baseline is **1,160,790,360 B** (selected outputs are **13.81%** smaller). All 12 selected candidates were smaller than both the delivered file and its Level 6 re-encode.
+
+| Blender PNG from EXR | Source PNG | Selected OG14 (8 threads) | Output / decode / reduction vs source |
+|---|---:|---|---:|
+| `dark_rock_nor_dx_8k.png` | 388,527,315 B | raw / 256 | 336,083,699 B / 308.72 ms / 13.5% |
+| `dark_rock_nor_gl_8k.png` | 388,627,881 B | raw / 256 | 335,887,794 B / 308.28 ms / 13.6% |
+| `dark_rock_rough_8k.png` | 161,065,561 B | raw / 128 | 95,476,902 B / 126.74 ms / 40.7% |
+| `marble_cliff_06_nor_dx_2k.png` | 21,339,840 B | shuffle / 128 | 19,392,065 B / 17.37 ms / 9.1% |
+| `marble_cliff_06_nor_gl_2k.png` | 21,363,821 B | shuffle / 128 | 19,414,840 B / 17.39 ms / 9.1% |
+| `marble_cliff_06_rough_2k.png` | 9,292,430 B | raw / 256 | 5,250,132 B / 7.66 ms / 43.5% |
+| `multicolored_pebble_floor_nor_dx_4k.png` | 87,328,763 B | shuffle / 256 | 78,148,129 B / 67.29 ms / 10.5% |
+| `multicolored_pebble_floor_nor_gl_4k.png` | 87,338,787 B | shuffle / 256 | 78,163,327 B / 67.65 ms / 10.5% |
+| `multicolored_pebble_floor_rough_4k.png` | 36,743,849 B | raw / 128 | 20,548,113 B / 29.27 ms / 44.1% |
+| `slate_driveway_nor_dx_1k.png` | 5,518,056 B | rgb-difference / 128 | 5,228,381 B / 3.70 ms / 5.2% |
+| `slate_driveway_nor_gl_1k.png` | 5,515,869 B | rgb-difference / 128 | 5,227,769 B / 3.79 ms / 5.2% |
+| `slate_driveway_rough_1k.png` | 2,617,281 B | raw / 128 | 1,714,364 B / 2.13 ms / 34.5% |
+
+The selected candidate varies by map and material. The sizes of each resolution group also represent different materials, so changes between 1K and 8K cannot be attributed to resolution alone.
+
+As a descriptive check, the median selected size reduction versus delivered PNG was 5.25% for the seven 1K files (range 2.66–34.50%), 9.12% for 2K (3.72–43.50%), 10.51% for 4K (4.86–44.08%), and 21.07% for 8K (4.38–40.72%). The ranges overlap substantially, and each resolution is a different material, so this is not evidence that compression efficiency increases with pixel count. Pixel dimensions did not cause any observed round-trip error in this set.
+ Three Dark Rock PNGs contain an RGBA channel (diffuse and both normal maps); the stored alpha is constant 65535 (fully opaque) in all pixels. They were measured without changing the files.
+
+These results establish exact round-trip behavior for the saved PNG pixel arrays. They do not validate fidelity against the EXR source: the source EXRs use DWAA compression, and no numeric comparison of the Blender exports against decoded EXR values was included in this run. The results therefore support claims about these PNG inputs only, not losslessness from the original EXR data or general compression behavior across other textures.
+
+### Decode Speed Comparison
+
+Against each file's PNG Level 6 decode time, the selected 8-thread OG14 candidate decoded faster on all 28 files. The median per-file speedup was **8.42×** (median PNG Level 6 decode: 132.99 ms; median selected OG14 decode: 19.07 ms). For the 12 EXR-derived PNGs, all 12 were faster and median speedup was **8.57×**. These are machine-specific comparisons of 8-thread OGTEX decode against the PNG decoder used in this benchmark.
+
+With one OGTEX decode thread, 27 of 28 files were faster than PNG Level 6; median per-file speedup was **1.65×**. The exception was `dark_rock_ao_8k.png`: its selected serial candidate decoded in 367.06 ms versus 323.34 ms for PNG Level 6 (about 13.5% slower). This reinforces that the larger parallel speedups depend on using multiple threads and should not be generalized to other hardware without measurement.
+
+Full per-codec data, source hashes, and timings: [`ogtex-v17-texture-package.csv`](ogtex-v17-texture-package.csv).
