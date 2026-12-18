@@ -192,6 +192,28 @@ data channels are NonColor by default. The initial format uses straight alpha
 and preserves RGB values under fully transparent pixels; it does not premultiply
 or unpremultiply.
 
+### 6.1 Future slot-aware transform profiles
+
+The planned Blender workflow may assign semantic slots to container channels.
+The initial candidate set discussed is Alpha, Roughness, Metallic, Normal,
+Displacement, Ambient Occlusion (AO), and Bump. This list describes intended
+use, not a frozen format enum; it should be extensible for future slots.
+
+Slot metadata may guide a reversible, slot-specific integer predictor or
+transform, but no per-slot formula is selected or enabled by this draft. The
+current general transforms remain the baseline. A specialized transform should
+be added only after bit-exact round-trip and size/decode comparisons on varied
+real textures. The container must identify the transform and its version so a
+decoder can reproduce it; slot meaning remains separate from the stored pixel
+values. Bump and Displacement may share scalar height data while retaining
+distinct semantic roles and Blender connections.
+
+The Blender add-on should expose outputs only for slots present in the source.
+Hiding an unused output must preserve the slot definition and settings in the
+container so a later add-on version can reveal it again. Data slots use
+Non-Color interpretation by default; color-bearing slots would require an
+explicit color-encoding rule.
+
 ## 7. Required math checks before freezing the specification
 
 - Exact round trip at values `0`, `1`, `M-1`, and `M` for UINT8 and UINT16.
