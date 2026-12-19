@@ -1,5 +1,10 @@
 # OGTEX v1.7 Research Run
 
+> **Latest focused follow-up:** [Dark Rock 1K–8K report](RESULTS-dark-rock.md)
+> and [292-row CSV](ogtex-v17-dark-rock.csv), recorded 2026-12-19. This file
+> preserves earlier experiments; do not combine its results with the Dark Rock
+> follow-up because the image sets and size baselines differ.
+
 Date: 2026-12-14  
 Inputs: Diffuse UINT8 RGB, Displacement UINT16 R, Normal UINT16 RGB  
 Environment: Windows 10, 16 logical processors, Python 3.9.7, OpenCV 5.0.0, NumPy 2.0.2  

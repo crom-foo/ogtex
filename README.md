@@ -9,8 +9,8 @@
 <p align="center">Windows Portable · Viewer 0.1.0 · <a href="https://crom-foo.github.io/ogtex/">Project website</a></p>
 <p align="center">OG14 · PNG · JPEG · WebP · GIF · BMP<br>Zoom · Channel inspection · Pixel comparison · Folder browsing</p>
 <p align="center"><strong>Keep every pixel. Store less. Decode faster.</strong></p>
-<p align="center"><strong>17.5% less total file size</strong> · <strong>8.42× median decode speedup</strong> · <strong>28/28 bit-exact</strong></p>
-<p align="center">Observed on 28 supplied 16-bit PNG textures. Size vs. delivered PNG · decode vs. PNG Level 6 (8-thread OG14). <a href="RESULTS-v1.7.md">Full results</a> · <a href="ogtex-v17-texture-package.csv">CSV</a></p>
+<p align="center"><strong>13.45% less total file size</strong> · <strong>8.51× median decode speedup</strong> · <strong>28/28 bit-exact</strong></p>
+<p align="center">Latest Dark Rock run · 16-bit PNG · 1K–8K · size vs. PNG Level 6 · 8-thread OG14. <a href="RESULTS-dark-rock.md">Full results</a> · <a href="ogtex-v17-dark-rock.csv">CSV</a></p>
 <p align="center"><img src="website/assets/viewer-preview.png" alt="OGTEX Viewer interface preview displaying a Cracked Concrete normal map" width="850"></p>
 <p align="center">Viewer interface preview · Texture: <a href="https://polyhaven.com/a/cracked_concrete">Cracked Concrete</a> by Dimitrios Savva, Poly Haven, CC0</p>
 
@@ -42,21 +42,33 @@ The current benchmark explored six lossless transforms, independent horizontal
 stripes, and parallel decoding. The encoder can compare candidates, but its
 selection rules are experimental and measured on the computer running the test.
 
-## Latest supplied-data run
+## Latest benchmark: Dark Rock, 1K–8K
 
-The v1.7 tester processed 28 supplied 16-bit PNG textures across four material
-sets from 1K to 8K. All 748 benchmark rows passed bit-exact verification. On the
-test machine, the selected 8-thread OG14 candidates were 17.5% smaller in total
-than the delivered PNGs and had a median per-image decode speedup of 8.42× over
-PNG Level 6. Every selected candidate was smaller than both its delivered PNG
-and its PNG Level 6 re-encode, and decoded faster than PNG Level 6.
+The latest focused run processed 28 supplied UINT16 PNG maps from the Dark Rock
+material, seven at each resolution from 1K through 8K. All 292 measured rows
+passed bit-exact verification. For each map, the fastest 8-thread OG14 candidate
+no larger than its PNG Level 6 re-encode was selected. Together those candidates
+were 13.45% smaller than PNG Level 6 and had an 8.51× median per-map decode
+speedup. Every selected candidate was smaller and faster than its reference.
 
-These measurements describe this prototype, this computer, and these PNG pixel
-arrays. The 8.42× median uses 8-thread OG14 decoding; single-thread speedups
-were smaller. The four resolutions contain different materials, so the run does
-not isolate resolution effects. Results do not predict other hardware or total
-game loading time. Source textures are excluded from this repository; the CSV
-records file names and hashes, not image contents.
+Total size reduction stayed between 13.21% and 14.87% across the four
+resolutions. Individual map types varied: roughness fell about 34%, normal maps
+about 5–8%, and displacement at 4K/8K fell less than 1%. Five timed decode
+repetitions were used with 128-pixel stripes and 8-thread decoding. These
+measurements describe this prototype, this computer, and these PNG pixel arrays;
+they do not predict other hardware or total game loading time. The source maps
+are not included in this repository.
+
+See [the Dark Rock report](RESULTS-dark-rock.md) and
+[its 292-row CSV](ogtex-v17-dark-rock.csv).
+Source artwork: [Dark Rock](https://polyhaven.com/a/dark_rock) by Amal Kumar,
+Poly Haven, CC0.
+
+In the earlier four-material run, 28 supplied textures were 17.5% smaller
+than their delivered PNG files, with an 8.42× median decode speedup. That run
+used a different image set and size reference; its details remain in the
+[historical v1.7 results](RESULTS-v1.7.md) and
+[CSV](ogtex-v17-texture-package.csv).
 
 An experimental Normal-Z predictor restored its test images exactly, but made
 the two tested normal maps about 22% larger and decoded more slowly. It is not

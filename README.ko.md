@@ -9,8 +9,8 @@
 <p align="center">Windows Portable · Viewer 0.1.0 · <a href="https://crom-foo.github.io/ogtex/">프로젝트 웹사이트</a></p>
 <p align="center">OG14 · PNG · JPEG · WebP · GIF · BMP<br>확대 · 채널 확인 · 픽셀 비교 · 폴더 탐색</p>
 <p align="center"><strong>모든 픽셀은 그대로. 더 작게 저장하고 더 빠르게 복원.</strong></p>
-<p align="center"><strong>전체 용량 17.5% 감소</strong> · <strong>디코딩 중앙값 8.42배 향상</strong> · <strong>28/28 비트 정확 복원</strong></p>
-<p align="center">16-bit PNG 텍스처 28개 실험 결과. 용량은 제공 PNG 기준, 속도는 PNG Level 6 기준(8스레드). <a href="RESULTS-v1.7.md">결과 보기</a> · <a href="ogtex-v17-texture-package.csv">CSV</a></p>
+<p align="center"><strong>전체 용량 13.45% 감소</strong> · <strong>디코딩 중앙값 8.51배 향상</strong> · <strong>28/28 비트 정확 복원</strong></p>
+<p align="center">최신 Dark Rock 실험 · 16-bit PNG · 1K–8K · 용량은 PNG Level 6 기준, 속도는 8스레드 OG14 기준. <a href="RESULTS-dark-rock.md">결과 보기</a> · <a href="ogtex-v17-dark-rock.csv">CSV</a></p>
 <p align="center"><img src="website/assets/viewer-preview.png" alt="Cracked Concrete 노멀 맵을 표시한 OGTEX Viewer 미리보기" width="850"></p>
 <p align="center">뷰어 화면 미리보기 · 텍스처: <a href="https://polyhaven.com/a/cracked_concrete">Cracked Concrete</a>, Dimitrios Savva, Poly Haven, CC0</p>
 
@@ -42,19 +42,31 @@ OGTEX는 UINT8·UINT16 정수 샘플로 구성된 게임 텍스처를 더 작게
 실험합니다. 코덱 자동 선택은 연구 중이며, 측정 결과는 테스트를 실행한
 컴퓨터에 따라 달라집니다.
 
-## 최신 제공 데이터 테스트
+## 최신 벤치마크: Dark Rock, 1K~8K
 
-v1.7 테스터로 1K~8K 해상도의 16-bit PNG 텍스처 28개, 재질 4종을
-검사했습니다. 벤치마크 결과 748행이 모두 비트 단위 복원 검증을 통과했습니다.
-테스트 컴퓨터에서 선택된 8스레드 OG14 후보는 제공된 PNG 전체보다 총 17.5%
-작았고, PNG Level 6 디코딩 대비 이미지별 중앙값 8.42배 빠르게 디코딩됐습니다.
-모든 이미지에서 선택 후보가 제공 PNG와 PNG Level 6 재인코딩보다 작았습니다.
+최신 집중 실험에서는 Dark Rock 재질의 UINT16 PNG 맵 28개를 검사했습니다.
+1K부터 8K까지 해상도별 7개씩입니다. 292개 측정 행 모두 비트 단위 복원
+검증을 통과했습니다. 각 맵마다 PNG Level 6보다 크기가 작으면서 가장 빠른
+8스레드 OG14 후보를 고르면 PNG Level 6보다 총 13.45% 작았고, 맵별 디코딩
+속도 중앙값은 8.51배 빨랐습니다. 선택된 후보 28개 모두 기준 PNG보다 작고
+빨랐습니다.
 
-이 수치는 해당 프로토타입, 컴퓨터, PNG 픽셀 배열에 대한 측정입니다. 8.42배는
-8스레드 OG14 기준이며 단일 스레드 향상 폭은 더 작았습니다. 해상도마다 재질이
-달라 픽셀 크기만의 영향은 분리하지 못했습니다. 다른 하드웨어나 게임 전체 로딩
-시간을 뜻하지 않습니다. 텍스처 원본은 저장소에서 제외하며, CSV에는 파일명과
-해시만 있고 이미지 데이터는 포함하지 않습니다.
+해상도별 총 용량 감소율은 13.21~14.87% 범위였습니다. 맵 종류별로는 차이가
+있었습니다. Roughness는 약 34%, Normal은 약 5~8% 줄었고, Displacement는
+4K·8K에서 1% 미만 줄었습니다. 128px Stripe, 8스레드 디코딩, 후보별 5회
+반복 측정 조건입니다. 이 결과는 해당 프로토타입과 컴퓨터, PNG 픽셀 배열에
+대한 측정이며 다른 하드웨어나 게임 전체 로딩 시간을 예측하지 않습니다.
+원본 텍스처 데이터는 저장소에 포함하지 않았습니다.
+
+[Dark Rock 보고서](RESULTS-dark-rock.md)와
+[292행 측정 CSV](ogtex-v17-dark-rock.csv)를 참고하세요.
+원본 텍스처: Poly Haven의 [Dark Rock](https://polyhaven.com/a/dark_rock),
+제작자 Amal Kumar, CC0.
+
+이전 4개 재질 실험에서는 PNG 원본 대비 총 17.5% 감소, 디코딩 중앙값 8.42배
+향상을 관찰했습니다. 다른 이미지 세트와 기준으로 측정했으므로,
+[이전 결과 보고서](RESULTS-v1.7.md)와
+[CSV](ogtex-v17-texture-package.csv)에 별도로 보존했습니다.
 
 실험한 Normal-Z 예측식은 두 노멀 맵을 정확히 복원했지만, 파일이 약 22% 더
 커지고 디코딩도 느려졌습니다. 기본 코덱 후보에는 포함하지 않았습니다.

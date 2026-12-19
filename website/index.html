@@ -32,19 +32,34 @@
         <p class="lead">Lossless compression research for integer game textures. Explore OG14, inspect pixels, and see the full benchmark.</p>
         <div class="actions">
           <a class="primary" href="https://github.com/crom-foo/ogtex/releases/tag/viewer-v0.1.0">Download OGTEX Viewer 0.1.0</a>
-          <a class="secondary" href="https://github.com/crom-foo/ogtex/blob/main/RESULTS-v1.7.md">View benchmark</a>
+          <a class="secondary" href="https://github.com/crom-foo/ogtex/blob/main/RESULTS-dark-rock.md">View benchmark</a>
         </div>
         <p class="note">Windows portable ZIP · WebView2 Runtime required</p>
       </div>
       <aside class="proof" aria-label="Latest OGTEX benchmark results">
+        <p class="proof-label">LATEST RUN · DARK ROCK · 1K–8K</p>
         <img class="proof-mark" src="assets/ogtex-mark.png" alt="OGTEX symbol">
         <div class="metrics">
-          <div class="metric"><strong>17.5%</strong><span>smaller total files</span></div>
-          <div class="metric"><strong>8.42×</strong><span>median decode speedup</span></div>
+          <div class="metric"><strong>13.45%</strong><span>smaller than PNG Level 6</span></div>
+          <div class="metric"><strong>8.51×</strong><span>median decode speedup</span></div>
           <div class="metric"><strong>28 / 28</strong><span>bit-exact PNG round-trips</span></div>
         </div>
-        <p class="proof-note">Measured on 28 supplied 16-bit PNG textures. Decode speed compares 8-thread OG14 with PNG Level 6; results depend on hardware.</p>
+        <p class="proof-note">28 supplied 16-bit Dark Rock PNG maps. Fastest 8-thread OG14 candidate within PNG Level 6 size; five timed repetitions. Results depend on hardware.</p>
       </aside>
+    </section>
+    <section id="benchmark" class="section">
+      <p class="eyebrow">LATEST BENCHMARK · 2026-12-19</p>
+      <h2>Consistent from 1K to 8K</h2>
+      <p>All 292 measured rows restored their PNG pixels exactly. Selecting the fastest OG14 candidate that stays within each map’s PNG Level 6 size reduced total storage by 13.45%, with an 8.51× median decode speedup.</p>
+      <div class="resolution-grid" aria-label="Dark Rock total file size reduction by resolution">
+        <div><strong>1K</strong><span>14.87% smaller</span></div>
+        <div><strong>2K</strong><span>14.43% smaller</span></div>
+        <div><strong>4K</strong><span>13.21% smaller</span></div>
+        <div><strong>8K</strong><span>13.42% smaller</span></div>
+      </div>
+      <p class="benchmark-note">Seven maps per resolution · UINT16 PNG · 128-pixel stripes · 8-thread decode · five timed repetitions. Per-map behavior differs; results are hardware-dependent.</p>
+      <p class="credit"><strong>Source artwork:</strong> <a href="https://polyhaven.com/a/dark_rock">Dark Rock</a> by <strong>Amal Kumar</strong>, via Poly Haven under the <a href="https://polyhaven.com/license">CC0 license</a>.</p>
+      <p><a href="https://github.com/crom-foo/ogtex/blob/main/RESULTS-dark-rock.md">Full Dark Rock results ↗</a> · <a href="https://github.com/crom-foo/ogtex/blob/main/ogtex-v17-dark-rock.csv">Download measurements CSV ↗</a></p>
     </section>
     <section id="viewer" class="section">
       <p class="eyebrow">VIEWER 0.1.0</p>

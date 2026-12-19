@@ -25,6 +25,7 @@ h2 { font-size: clamp(26px, 4vw, 38px); letter-spacing: -.025em; }
 .note, figcaption { color: #9eacb5; font-size: 13px; }
 .proof { flex: 0 0 340px; padding: 22px; border: 1px solid #3b494f; border-radius: 14px; background: linear-gradient(145deg, #202a2e, #1b2226); box-shadow: 0 18px 48px #0003; }
 .proof-mark { display: block; width: 56px; height: 56px; margin-bottom: 15px; border-radius: 14px; }
+.proof-label { color: #79dfd2; font-size: 11px; font-weight: 750; letter-spacing: .12em; margin: 0 0 12px; }
 .metrics { display: grid; gap: 13px; }
 .metric { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #354147; }
 .metric strong { color: #79dfd2; font-size: 25px; letter-spacing: -.04em; white-space: nowrap; }
@@ -32,10 +33,15 @@ h2 { font-size: clamp(26px, 4vw, 38px); letter-spacing: -.025em; }
 .proof-note { margin: 14px 0 0; color: #9eacb5; font-size: 12px; line-height: 1.55; }
 .section { border-top: 1px solid #374149; padding: 38px 0; }
 .section > p:not(.eyebrow) { max-width: 760px; color: #b5c3cb; }
+.resolution-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 22px 0 12px; }
+.resolution-grid > div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 15px 16px; border: 1px solid #3b494f; border-radius: 9px; background: #20272c; }
+.resolution-grid strong { color: #79dfd2; font-size: 18px; }
+.resolution-grid span { color: #c2ced3; font-size: 13px; text-align: right; }
+.benchmark-note { font-size: 13px; }
 .credit { padding: 14px 18px; border-left: 3px solid #79dfd2; border-radius: 0 7px 7px 0; background: #20272c; }
 figure { margin: 22px 0 0; }
 .preview { display: block; width: 100%; border: 1px solid #48545c; border-radius: 10px; }
 figcaption { margin-top: 8px; }
 footer { border-top: 1px solid #374149; padding: 24px 0; color: #9eacb5; font-size: 13px; }
-@media (max-width: 760px) { .hero { align-items: stretch; flex-direction: column; padding: 40px 0; } .hero-copy { flex-basis: auto; } .proof { flex-basis: auto; width: 100%; } .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; } .metric { align-items: flex-start; flex-direction: column; gap: 3px; padding-bottom: 0; border-bottom: 0; } .metric strong { font-size: clamp(19px, 5vw, 25px); } .metric span { text-align: left; font-size: 11px; } }
+@media (max-width: 760px) { .hero { align-items: stretch; flex-direction: column; padding: 40px 0; } .hero-copy { flex-basis: auto; } .proof { flex-basis: auto; width: 100%; } .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; } .metric { align-items: flex-start; flex-direction: column; gap: 3px; padding-bottom: 0; border-bottom: 0; } .metric strong { font-size: clamp(19px, 5vw, 25px); } .metric span { text-align: left; font-size: 11px; } .resolution-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .resolution-grid > div { align-items: flex-start; flex-direction: column; gap: 2px; } .resolution-grid span { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
